@@ -2,11 +2,11 @@ import { Request, Response } from "express";
 import User from "../modals/user";
 
 const createCurrentUser = async (req: Request, res: Response) => {
-  //  1. check if the user exists
-  //  2. create the user if it doesn't exist
-  //  3. return the user objects to the calling client
+    //  1. check if the user exists
+    //  2. create the user if it doesn't exist
+    //  3. return the user objects to the calling client
 
-  try {
+    try {
     const { auth0Id } = req.body;
     const existingUser = await User.findOne({ auth0Id });
 
@@ -26,17 +26,16 @@ const createCurrentUser = async (req: Request, res: Response) => {
 
 const getCurrentUser = async (req: Request, res: Response) => {
   try {
-    const currentUser = await User.findOne({_id: req.userId});
-
+    const currentUser = await User.findById(req.userId);
     if (!currentUser) {
       return res.status(404).json({ message: "User not found" });
     }
 
     res.json(currentUser);
-  } catch (error) {  
+  } catch (error) {
     console.log(error);
     return res.status(500).json({ message: "Something went wrong" });
-  } 
+  }
 };
 
 const updateCurrentUser = async (req: Request, res: Response) => {
@@ -59,11 +58,11 @@ const updateCurrentUser = async (req: Request, res: Response) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Error updating user" });
-  } 
+  }
 };
 
 export default {
-  createCurrentUser,
-  getCurrentUser,
-  updateCurrentUser,
+    createCurrentUser,
+    getCurrentUser,
+    updateCurrentUser,
 };
